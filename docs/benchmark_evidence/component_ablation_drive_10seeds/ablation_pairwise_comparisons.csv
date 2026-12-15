@@ -1,0 +1,33 @@
+contrast,isolated_component,metric,n_paired_seeds,mean_a,mean_b,delta_a_minus_b,win_rate_a_gt_b,ci_95,t_stat,p_ttest,w_stat,p_wilcoxon,cohens_dz
+M1_convnext_base - M0_vanilla_cnn,ConvNeXt-Lite backbone (no FSF/GRM/DS),F1@tau*,10,0.8197,0.8217,-0.002,3/10,"[-0.0047, +0.0003]",-1.457,0.1791,15.0,0.2324,-0.46
+M1_convnext_base - M0_vanilla_cnn,ConvNeXt-Lite backbone (no FSF/GRM/DS),F1@0.50,10,0.8207,0.8225,-0.0018,3/10,"[-0.0048, +0.0009]",-1.134,0.2863,21.0,0.5566,-0.36
+M1_convnext_base - M0_vanilla_cnn,ConvNeXt-Lite backbone (no FSF/GRM/DS),AUC-ROC,10,0.978,0.9792,-0.0012,1/10,"[-0.0019, -0.0006]",-3.197,0.0109,1.0,0.0039,-1.01
+M1_convnext_base - M0_vanilla_cnn,ConvNeXt-Lite backbone (no FSF/GRM/DS),clDice,10,0.8178,0.8188,-0.001,5/10,"[-0.0038, +0.0016]",-0.627,0.5465,26.0,0.9219,-0.2
+M1b_convnext_plus_fsf - M1_convnext_base,FSF-Lite + DS on top of ConvNeXt-Lite,F1@tau*,10,0.8216,0.8197,0.0019,5/10,"[-0.0003, +0.0043]",1.514,0.1642,18.0,0.375,0.48
+M1b_convnext_plus_fsf - M1_convnext_base,FSF-Lite + DS on top of ConvNeXt-Lite,F1@0.50,10,0.8222,0.8207,0.0015,5/10,"[-0.0011, +0.0042]",1.031,0.3296,22.0,0.625,0.33
+M1b_convnext_plus_fsf - M1_convnext_base,FSF-Lite + DS on top of ConvNeXt-Lite,AUC-ROC,10,0.9786,0.978,0.0006,8/10,"[-0.0001, +0.0011]",1.742,0.1155,10.0,0.084,0.55
+M1b_convnext_plus_fsf - M1_convnext_base,FSF-Lite + DS on top of ConvNeXt-Lite,clDice,10,0.8212,0.8178,0.0033,7/10,"[+0.0009, +0.0062]",2.281,0.0485,7.0,0.0371,0.72
+M2_plus_fsf_grm_no_mhca - M1b_convnext_plus_fsf,GRM-Lite (alpha=0.05) on top of ConvNeXt+FSF+DS,F1@tau*,10,0.8212,0.8216,-0.0004,4/10,"[-0.0015, +0.0007]",-0.717,0.4918,21.0,0.5566,-0.23
+M2_plus_fsf_grm_no_mhca - M1b_convnext_plus_fsf,GRM-Lite (alpha=0.05) on top of ConvNeXt+FSF+DS,F1@0.50,10,0.8217,0.8222,-0.0005,5/10,"[-0.0020, +0.0008]",-0.659,0.5264,23.0,0.6953,-0.21
+M2_plus_fsf_grm_no_mhca - M1b_convnext_plus_fsf,GRM-Lite (alpha=0.05) on top of ConvNeXt+FSF+DS,AUC-ROC,10,0.9781,0.9786,-0.0005,2/10,"[-0.0009, -0.0001]",-2.355,0.0429,8.0,0.0488,-0.74
+M2_plus_fsf_grm_no_mhca - M1b_convnext_plus_fsf,GRM-Lite (alpha=0.05) on top of ConvNeXt+FSF+DS,clDice,10,0.819,0.8212,-0.0022,3/10,"[-0.0047, -0.0001]",-1.752,0.1137,13.0,0.1602,-0.55
+M2_plus_fsf_grm_no_mhca - M4_no_deep_supervision,"Deep Supervision auxiliary heads [1.0, 0.4, 0.2]",F1@tau*,10,0.8212,0.8199,0.0013,7/10,"[-0.0001, +0.0029]",1.612,0.1415,13.0,0.1602,0.51
+M2_plus_fsf_grm_no_mhca - M4_no_deep_supervision,"Deep Supervision auxiliary heads [1.0, 0.4, 0.2]",F1@0.50,10,0.8217,0.8213,0.0004,6/10,"[-0.0007, +0.0015]",0.735,0.4812,17.0,0.3223,0.23
+M2_plus_fsf_grm_no_mhca - M4_no_deep_supervision,"Deep Supervision auxiliary heads [1.0, 0.4, 0.2]",AUC-ROC,10,0.9781,0.9781,-0.0,5/10,"[-0.0004, +0.0004]",-0.12,0.9072,27.0,1.0,-0.04
+M2_plus_fsf_grm_no_mhca - M4_no_deep_supervision,"Deep Supervision auxiliary heads [1.0, 0.4, 0.2]",clDice,10,0.819,0.8171,0.0019,6/10,"[-0.0017, +0.0053]",1.007,0.3403,17.0,0.3223,0.32
+M2_plus_fsf_grm_no_mhca - M4b_standard_3x3_enc_plus_fsf_grm,ConvNeXt-Lite vs 3x3 encoder with FSF+GRM+DS,F1@tau*,10,0.8212,0.8226,-0.0014,2/10,"[-0.0037, +0.0015]",-1.028,0.3307,12.0,0.1309,-0.33
+M2_plus_fsf_grm_no_mhca - M4b_standard_3x3_enc_plus_fsf_grm,ConvNeXt-Lite vs 3x3 encoder with FSF+GRM+DS,F1@0.50,10,0.8217,0.8229,-0.0012,3/10,"[-0.0036, +0.0021]",-0.749,0.473,15.0,0.2324,-0.24
+M2_plus_fsf_grm_no_mhca - M4b_standard_3x3_enc_plus_fsf_grm,ConvNeXt-Lite vs 3x3 encoder with FSF+GRM+DS,AUC-ROC,10,0.9781,0.9792,-0.0011,1/10,"[-0.0022, +0.0004]",-1.534,0.1594,10.0,0.084,-0.49
+M2_plus_fsf_grm_no_mhca - M4b_standard_3x3_enc_plus_fsf_grm,ConvNeXt-Lite vs 3x3 encoder with FSF+GRM+DS,clDice,10,0.819,0.8213,-0.0023,3/10,"[-0.0057, +0.0010]",-1.301,0.2257,12.0,0.1309,-0.41
+M4b_standard_3x3_enc_plus_fsf_grm - M0_vanilla_cnn,FSF-Lite + GRM-Lite + DS on top of 3x3 encoder,F1@tau*,10,0.8226,0.8217,0.0009,7/10,"[-0.0025, +0.0034]",0.574,0.5802,15.0,0.2324,0.18
+M4b_standard_3x3_enc_plus_fsf_grm - M0_vanilla_cnn,FSF-Lite + GRM-Lite + DS on top of 3x3 encoder,F1@0.50,10,0.8229,0.8225,0.0004,7/10,"[-0.0030, +0.0029]",0.231,0.8221,17.0,0.3223,0.07
+M4b_standard_3x3_enc_plus_fsf_grm - M0_vanilla_cnn,FSF-Lite + GRM-Lite + DS on top of 3x3 encoder,AUC-ROC,10,0.9792,0.9792,-0.0,7/10,"[-0.0016, +0.0010]",-0.056,0.9564,16.0,0.2754,-0.02
+M4b_standard_3x3_enc_plus_fsf_grm - M0_vanilla_cnn,FSF-Lite + GRM-Lite + DS on top of 3x3 encoder,clDice,10,0.8213,0.8188,0.0025,7/10,"[-0.0017, +0.0062]",1.19,0.2643,16.0,0.2754,0.38
+M2_plus_fsf_grm_no_mhca - M0_vanilla_cnn,M2 Lite vs M0_vanilla_cnn,F1@tau*,10,0.8212,0.8217,-0.0005,5/10,"[-0.0019, +0.0009]",-0.683,0.5119,22.0,0.625,-0.22
+M2_plus_fsf_grm_no_mhca - M0_vanilla_cnn,M2 Lite vs M0_vanilla_cnn,F1@0.50,10,0.8217,0.8225,-0.0008,3/10,"[-0.0021, +0.0006]",-1.063,0.3157,14.0,0.1934,-0.34
+M2_plus_fsf_grm_no_mhca - M0_vanilla_cnn,M2 Lite vs M0_vanilla_cnn,AUC-ROC,10,0.9781,0.9792,-0.0011,0/10,"[-0.0014, -0.0008]",-6.733,0.0001,0.0,0.002,-2.13
+M2_plus_fsf_grm_no_mhca - M0_vanilla_cnn,M2 Lite vs M0_vanilla_cnn,clDice,10,0.819,0.8188,0.0002,4/10,"[-0.0026, +0.0032]",0.123,0.9049,26.0,0.9219,0.04
+M2_plus_fsf_grm_no_mhca - M1_convnext_base,M2 Lite vs M1_convnext_base,F1@tau*,10,0.8212,0.8197,0.0015,6/10,"[-0.0007, +0.0038]",1.225,0.2516,16.0,0.2754,0.39
+M2_plus_fsf_grm_no_mhca - M1_convnext_base,M2 Lite vs M1_convnext_base,F1@0.50,10,0.8217,0.8207,0.001,5/10,"[-0.0016, +0.0038]",0.679,0.5145,24.0,0.7695,0.21
+M2_plus_fsf_grm_no_mhca - M1_convnext_base,M2 Lite vs M1_convnext_base,AUC-ROC,10,0.9781,0.978,0.0,5/10,"[-0.0006, +0.0007]",0.136,0.8952,26.0,0.9219,0.04
+M2_plus_fsf_grm_no_mhca - M1_convnext_base,M2 Lite vs M1_convnext_base,clDice,10,0.819,0.8178,0.0011,6/10,"[-0.0022, +0.0044]",0.645,0.5348,21.0,0.5566,0.2

@@ -1,0 +1,37 @@
+experiment:
+  name: cv_v43_fsg_stability_diagnostic
+  protocol: nested_5fold_drivetrain
+  split_seed: 3407
+  inner_val_count: 4
+  fixed_threshold: 0.5
+  # This is NOT the upstream paper's original training protocol.
+  comparison_protocol: matched_amsdnet_v3_training
+model:
+  variants: [FSG_Upstream_Source]
+  fsg_base_c: 64
+  fsg_depths: [3, 3, 9, 3]
+  fsg_kernel_size: 3
+dataset:
+  name: DRIVE
+  input_size: [608, 608]
+  crop_size: 288
+  patches_per_image: 8
+  batch_size: 4
+  num_workers: 2
+loss:
+  bce_weight: 0.5
+  dice_weight: 0.5
+  tversky_weight: 1.0
+  tversky_alpha: 0.35
+  tversky_beta: 0.65
+train:
+  lr: 0.001
+  weight_decay: 0.05
+  epochs: 100
+  warmup_epochs: 20
+  grad_accum: 4
+  eval_interval: 5
+  amp: true
+
+  # FSG-only diagnostic: less aggressive initial loss scaling than AMP default.
+  amp_initial_scale: 1024.0

@@ -1,0 +1,56 @@
+[
+  {
+    "variant": "M0_vanilla_cnn",
+    "gpu_device": "NVIDIA L4",
+    "total_params": 8162113,
+    "params_m": 8.16,
+    "latency_608_ms": 74.98,
+    "fps_608": 13.34,
+    "peak_vram_608_mb": 1505.5
+  },
+  {
+    "variant": "M1_convnext_base",
+    "gpu_device": "NVIDIA L4",
+    "total_params": 7990177,
+    "params_m": 7.99,
+    "latency_608_ms": 98.63,
+    "fps_608": 10.14,
+    "peak_vram_608_mb": 1503.0
+  },
+  {
+    "variant": "M1b_convnext_plus_fsf",
+    "gpu_device": "NVIDIA L4",
+    "total_params": 9831795,
+    "params_m": 9.83,
+    "latency_608_ms": 118.1,
+    "fps_608": 8.47,
+    "peak_vram_608_mb": 1984.1
+  },
+  {
+    "variant": "M4_no_deep_supervision",
+    "gpu_device": "NVIDIA L4",
+    "total_params": 10619092,
+    "params_m": 10.62,
+    "latency_608_ms": 159.73,
+    "fps_608": 6.26,
+    "peak_vram_608_mb": 2089.0
+  },
+  {
+    "variant": "M4b_standard_3x3_enc_plus_fsf_grm",
+    "gpu_device": "NVIDIA L4",
+    "total_params": 10791318,
+    "params_m": 10.79,
+    "latency_608_ms": 135.91,
+    "fps_608": 7.36,
+    "peak_vram_608_mb": 2092.6
+  },
+  {
+    "variant": "M2_plus_fsf_grm_no_mhca",
+    "gpu_device": "NVIDIA L4",
+    "total_params": 10619382,
+    "params_m": 10.62,
+    "latency_608_ms": 160.01,
+    "fps_608": 6.25,
+    "peak_vram_608_mb": 2089.8
+  }
+]

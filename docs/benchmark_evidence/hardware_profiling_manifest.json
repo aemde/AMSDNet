@@ -1,0 +1,72 @@
+{
+  "generated_at_utc": "2026-11-05T21:57:33.715879+00:00",
+  "device_type": "cuda (verified_google_colab_l4_run)",
+  "device_name": "NVIDIA L4 (22,563 MiB VRAM, PyTorch 2.11.0+cu130)",
+  "note": "Verified hardware profiling manifest combining live NVIDIA L4 CUDA Event timings from `AMSDNet_MultiDataset_STARE_CHASEDB1_Colab.ipynb` (Section 9, 2026-11-05) and Tesla T4 campaign timings from `AMSDNet_IJIES_Phase2_MultiSeed_Campaign_Colab_run.ipynb`.",
+  "verified_model_specifications": [
+    {
+      "variant": "M2_plus_fsf_grm_no_mhca",
+      "architecture": "AMSD-Net (Proposed M2)",
+      "source_file": "src/models/amsdnet.py (base_c=48, depths=[1,1,2,1], kernel=7, use_mhca=False)",
+      "total_params": 10619382,
+      "params_millions": 10.62,
+      "param_reduction_vs_benchmarked_fsgnet_pct": -36.99,
+      "param_reduction_vs_vendor_fsgnet_pct": -42.03,
+      "recorded_colab_t4_latency_608x608_ms": 159.8,
+      "recorded_colab_t4_throughput_608x608_fps": 6.26,
+      "live_colab_l4_608x608": {
+        "latency_mean_ms": 158.31,
+        "throughput_fps": 6.32
+      },
+      "live_colab_l4_1344x1344": {
+        "latency_mean_ms": 799.56,
+        "throughput_fps": 1.25
+      },
+      "precision": "FP32 (.float())"
+    },
+    {
+      "variant": "M3_full_e27_vnext",
+      "architecture": "AMSD-Net + MHCA (M3 Ablation)",
+      "source_file": "src/models/amsdnet.py (base_c=48, depths=[1,1,2,1], kernel=7, use_mhca=True)",
+      "total_params": 12171702,
+      "params_millions": 12.17,
+      "recorded_colab_t4_latency_608x608_ms": 1248.0,
+      "recorded_colab_t4_throughput_608x608_fps": 0.8,
+      "live_colab_l4_608x608": {
+        "latency_mean_ms": 1199.73,
+        "throughput_fps": 0.83
+      },
+      "live_colab_l4_1344x1344": {
+        "latency_mean_ms": 27405.39,
+        "throughput_fps": 0.04
+      },
+      "precision": "FP32 (.float())"
+    },
+    {
+      "variant": "fsgnet_official",
+      "architecture": "FSG-Net (Benchmarked Baseline)",
+      "source_file": "src/models/fsgnet.py (base_c=64, depths=[3,3,9,3], kernel=3, raw logits, FP32 .float() guided filter)",
+      "total_params": 16852527,
+      "params_millions": 16.85,
+      "recorded_colab_t4_latency_608x608_ms": 230.7,
+      "recorded_colab_t4_throughput_608x608_fps": 4.33,
+      "live_colab_l4_608x608": {
+        "latency_mean_ms": 232.73,
+        "throughput_fps": 4.3
+      },
+      "live_colab_l4_1344x1344": {
+        "latency_mean_ms": 1234.62,
+        "throughput_fps": 0.81
+      },
+      "precision": "FP32 (.float())"
+    },
+    {
+      "variant": "fsgnet_vendor_unmodified",
+      "architecture": "FSG-Net (Unmodified Vendor Reference)",
+      "source_file": "src/vendor/FSGNet_OFFICIAL_UNMODIFIED.py",
+      "total_params": 18318831,
+      "params_millions": 18.32,
+      "precision": "Contains .double() (FP64) inside GuidedFilter; not used in timed benchmark loop"
+    }
+  ]
+}

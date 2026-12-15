@@ -1,0 +1,24 @@
+{
+  "dataset": "CHASE_DB1",
+  "variant": "M2_plus_fsf_grm_no_mhca",
+  "architecture": "AMSD-Net (Proposed M2)",
+  "seed": 777,
+  "epochs": 100,
+  "crop_size": 384,
+  "full_size": [
+    960,
+    960
+  ],
+  "run_id": "20261031T211011Z_ec4ec61a",
+  "total_params": 10619382,
+  "planned_updates": 700,
+  "device": "cuda",
+  "completed_updates": 700,
+  "best_epoch": 44,
+  "optimal_tau_star": 0.7200000000000001,
+  "test_f1_tau_star": 0.7988792019746109,
+  "test_f1_05": 0.795843146471773,
+  "test_iou_tau": 0.6653871541196368,
+  "test_acc_tau": 0.9635602938282543,
+  "train_time_min": 43.9431426130833
+}

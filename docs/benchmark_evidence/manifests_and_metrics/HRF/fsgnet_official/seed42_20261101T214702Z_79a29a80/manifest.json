@@ -1,0 +1,24 @@
+{
+  "dataset": "HRF",
+  "variant": "fsgnet_official",
+  "architecture": "FSG-Net (Official Baseline)",
+  "seed": 42,
+  "epochs": 100,
+  "crop_size": 384,
+  "full_size": [
+    1344,
+    1344
+  ],
+  "run_id": "20261101T214702Z_79a29a80",
+  "total_params": 16852527,
+  "planned_updates": 900,
+  "device": "cuda",
+  "completed_updates": 900,
+  "best_epoch": 80,
+  "optimal_tau_star": 0.30000000000000004,
+  "test_f1_tau_star": 0.7989363666893328,
+  "test_f1_05": 0.7935476470945152,
+  "test_iou_tau": 0.667982799181838,
+  "test_acc_tau": 0.963277017584001,
+  "train_time_min": 114.45477568933335
+}

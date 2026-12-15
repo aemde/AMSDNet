@@ -1,0 +1,63 @@
+{
+  "protocol": "IJIES Leak-Free DRIVE 16/4 Evaluation",
+  "variant": "fsgnet_official",
+  "mode": "pilot",
+  "seed": 3407,
+  "epochs": 100,
+  "run_id": "20261030T021536Z_25818725",
+  "git_commit": "d15e47063115a8e6cf93fe445840e99a9e3d1dbb",
+  "device": "cuda",
+  "use_synthetic": false,
+  "paired_common_initialization": false,
+  "train_image_ids": [
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    35,
+    36,
+    37
+  ],
+  "val_image_ids": [
+    34,
+    38,
+    39,
+    40
+  ],
+  "patches_per_image": 8,
+  "updates_per_epoch": 8,
+  "planned_updates": 800,
+  "completed_updates": 800,
+  "schedule_sha256": "40f48669f3907757c4c8827ce8ca8724fd0c406f8de301755f9ca278c760c46e",
+  "profile": {
+    "total_params": 16852527,
+    "trainable_params": 16852527,
+    "gflops_288": 333.043393536,
+    "gflops_608": 834.921285184,
+    "latency_full_ms": 228.2458492999922,
+    "peak_vram_mb": 2239.3642578125
+  },
+  "official_DRIVE_test_images_01_to_20_accessed": false,
+  "crop_size": 384,
+  "full_size": [
+    608,
+    608
+  ],
+  "use_mhca": true,
+  "batch_size": 4,
+  "grad_accum_steps": 4,
+  "effective_batch_size": 16,
+  "best_epoch": 50,
+  "best_val_f1_05": 0.7671037780988881,
+  "optimal_tau_star": 0.56,
+  "val_f1_tau_star": 0.767450424382343
+}

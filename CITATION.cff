@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite this repository."
+title: "AMSD-Net: Efficient Multi-Scale Feature Fusion and Gated Residual Refinement for Retinal Vessel Segmentation Across Four Public Cohorts"
+type: software
+version: "2.0.0"
+authors:
+  - name: "AMSD-Net Contributors"
+repository-code: "https://github.com/aemde/AMSDNet"
+license: MIT

@@ -1,0 +1,61 @@
+# Pre-Registered Publication Configuration: AMSD-Net E27-vNext (Crop 384 Context Sensitivity Experiment)
+# Target: IJIES Resubmission (Leak-Free, Matched to FSG-Net v4.3 / Transformer 384 Guidance)
+# Branch: experiment/ijies-crop384-context
+run_name: "ijies_crop384_context_seed3407"
+seed: 3407
+
+model:
+  name: "AMSDNet_E27_vNext"
+  in_channels: 3
+  n_classes: 1
+  base_c: 48
+  depths: [1, 1, 2, 1]
+  kernel_size: 7
+  attn_heads: 4
+  attn_ds: 2
+  grm_alpha: 0.05
+  use_mhca: true
+  use_fsf: true
+  use_grm: true
+  convnext_lite: true
+  deep_supervision: true
+
+training:
+  epochs: 100
+  batch_size: 4                  # May be overridden via --batch-size 2 if VRAM constrained
+  grad_accum_steps: 4            # Effective batch size = 16 (or accum 8 if batch 2)
+  patches_per_image: 8           # 16 train * 8 = 128 patches/epoch
+  total_updates_per_epoch: 8     # 128 / 16 = 8 updates/epoch
+  total_optimizer_updates: 800
+
+optimizer:
+  type: "AdamW"
+  learning_rate: 0.001
+  weight_decay: 0.05
+  betas: [0.9, 0.999]
+
+scheduler:
+  type: "WarmupCosineAnnealing"
+  warmup_epochs: 10              # 80 warmup updates
+  min_lr: 1.0e-6
+
+loss:
+  type: "CompoundBCEWithDice"
+  bce_weight: 0.5
+  dice_weight: 0.5
+  deep_supervision_weights: [1.0, 0.4, 0.2]
+  fp32_computation: true
+
+data:
+  dataset: "DRIVE"
+  split_type: "inner_val_16_4"
+  train_image_ids: [21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 35, 36, 37]
+  val_image_ids: [34, 38, 39, 40]
+  crop_size: [384, 384]          # 384x384 larger receptive field context
+  full_size: [608, 608]          # Full canvas 608x608 for leak-free inner validation
+
+evaluation:
+  sweep_val_threshold: true      # Sweep tau in [0.10, 0.90] on inner val
+  lock_tau_for_test: true        # Apply optimal tau* to sealed test set
+  report_fixed_05: true          # Report fixed 0.5 alongside locked tau*
+  save_checkpoint_on: "val_f1"   # Checkpoint selection strictly on inner val F1

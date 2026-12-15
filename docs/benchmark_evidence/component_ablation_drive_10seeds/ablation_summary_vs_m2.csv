@@ -1,0 +1,7 @@
+variant,n_seeds,f1_tau_mean,f1_tau_std,f1_05_mean,f1_05_std,iou_tau_mean,cldice_mean,auc_roc_mean
+M0_vanilla_cnn,10,0.8217,0.0027,0.8225,0.0027,0.6978,0.8188,0.9792
+M1_convnext_base,10,0.8197,0.0031,0.8207,0.0039,0.6949,0.8178,0.978
+M1b_convnext_plus_fsf,10,0.8216,0.0016,0.8222,0.0017,0.6976,0.8212,0.9786
+M4_no_deep_supervision,10,0.8199,0.0021,0.8213,0.0019,0.6952,0.8171,0.9781
+M4b_standard_3x3_enc_plus_fsf_grm,10,0.8226,0.004,0.8229,0.0043,0.6991,0.8213,0.9792
+M2_plus_fsf_grm_no_mhca,10,0.8212,0.0014,0.8217,0.0018,0.697,0.819,0.9781

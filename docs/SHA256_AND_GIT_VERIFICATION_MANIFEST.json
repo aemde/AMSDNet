@@ -1,0 +1,208 @@
+{
+  "repository": "https://github.com/aemde/AMSDNet",
+  "generated_at_utc": "2026-12-15T10:08:44Z",
+  "manifest_note": "Clean public MIT release manifest (v2.0.0-ijies) covering AMSD-Net PyTorch model code, YAML configs, upstream FSG-Net setup helper (third-party source excluded pending license), 4-cohort split provenance (including STARE/HRF train IDs), checkpoint inventory, clean tag-pinned notebooks, and 60 canonical + 50 ablation statistical records.",
+  "artifacts": {
+    "README.md": {
+      "size_bytes": 15816,
+      "sha256": "cdaa9968af0aaeb6681f5ef2b9e8ce9948fe8c73f219a9950402783112ac1107"
+    },
+    "LICENSE": {
+      "size_bytes": 1078,
+      "sha256": "351594a2ecb59ee9d22494e2b6f34c14607bb04904a00762342c72cff5f6af7c"
+    },
+    "requirements.txt": {
+      "size_bytes": 194,
+      "sha256": "9593a4d4fcbe42a60c5f90c676883f0d3fa3fa0f506aab8e57a24e22097db2a4"
+    },
+    "src/models/amsdnet.py": {
+      "size_bytes": 9778,
+      "sha256": "25740752e01f65c7410a2d5d8964fd78a09dfcebc0013ebf25e7a04b7845b3be"
+    },
+    "src/models/modules/convnext_block.py": {
+      "size_bytes": 2487,
+      "sha256": "f0f5a93a74fdf22acfb5b1a5f6757fdde4f1b7d7b68a60ae38b1731a6952451e"
+    },
+    "src/models/modules/full_scale_fusion.py": {
+      "size_bytes": 2600,
+      "sha256": "124a91c112eec17a0e02149e5ffcda8ac8392a81d7e49493bf0d3f8c325e3af2"
+    },
+    "src/models/modules/residual_refinement.py": {
+      "size_bytes": 3339,
+      "sha256": "726df441e74ad0e68c076820ffd0768dfbd3c4c8bed375fd5b697bae1e10520f"
+    },
+    "src/data/dataset.py": {
+      "size_bytes": 15220,
+      "sha256": "f43102e6f131bad9d39382123e5c6812d2a6f3e7aa8f3adbac3bc16c13ba9b8a"
+    },
+    "scripts/_common.py": {
+      "size_bytes": 6215,
+      "sha256": "0548c2bc0db58bcf712564eb466c3d674683a3a9d935dfb7260d2859ca937923"
+    },
+    "scripts/run_multidataset_benchmark.py": {
+      "size_bytes": 32442,
+      "sha256": "5743a81d018323f64915e1279f22a1215f9c25bec593791c2d0e400153271683"
+    },
+    "scripts/run_component_ablation.py": {
+      "size_bytes": 24401,
+      "sha256": "ef9cfbd4dbb97f2876a5bb3e2ba60f66bc2fb68f59066abaa72f133b9bb11568"
+    },
+    "scripts/compute_significance.py": {
+      "size_bytes": 23121,
+      "sha256": "d0f38024304c97774be32bc10b91f31da5098fdf8f3999296d771a78bfa89836"
+    },
+    "scripts/profile_model.py": {
+      "size_bytes": 3326,
+      "sha256": "241f61b6fb0f9639a5588feb2bb81d8dd4fb603aaa896ee59e534f424f9bf0bf"
+    },
+    "scripts/evaluate_official_test_set.py": {
+      "size_bytes": 29019,
+      "sha256": "8ef81e994b7aa0dfcabba3bc4c293e4a8320b538e0c7f00c918e55eb9bb1bc47"
+    },
+    "notebooks/01_colab_reproduce_amsdnet.ipynb": {
+      "size_bytes": 9671,
+      "sha256": "cca3740b82ec9af9a582773f662f7daaf69dc7b4c1437bc943aca3cfee066c0f"
+    },
+    "notebooks/02_colab_pro_component_ablation.ipynb": {
+      "size_bytes": 18576,
+      "sha256": "e27ac2a8136b44f542e46f4296d26a08f1bf3bd8a083a8863276bb15e8d80129"
+    },
+    "docs/benchmark_evidence/canonical_60runs_registry.csv": {
+      "size_bytes": 56637,
+      "sha256": "8cb730959192b531ce41baec9fb43d16f13eab4fea7fbfabb6c5b85c8d96e5d4"
+    },
+    "docs/benchmark_evidence/canonical_60runs_registry.json": {
+      "size_bytes": 107250,
+      "sha256": "e50f9c8784b93f27c50dce393abf69155c404e2a8466161bc259feed89346984"
+    },
+    "docs/benchmark_evidence/canonical_claims.json": {
+      "size_bytes": 19060,
+      "sha256": "ecd28a7f2291e4f49c22a1fa8c2d2a20dcd900209ea1657672d7fb24cb2e49d5"
+    },
+    "docs/benchmark_evidence/canonical_split_membership.json": {
+      "size_bytes": 36772,
+      "sha256": "b259c80d42b67bc1ddf648091f7606c8c76588e5094225d530e61ea40b0be633"
+    },
+    "docs/benchmark_evidence/hardware_profiling_manifest.json": {
+      "size_bytes": 2890,
+      "sha256": "93b4f7d384438ec404e613004115a37df0d91cb9cc188694f3698401ea6ab0eb"
+    },
+    "docs/benchmark_evidence/named_modules_shape_trace.json": {
+      "size_bytes": 4369,
+      "sha256": "8a26d373453daf085547a6db48dab7593aaf3c3794513570a17613984290167c"
+    },
+    "docs/benchmark_evidence/non_drive_per_sample_verified_ledger.json": {
+      "size_bytes": 5597,
+      "sha256": "d28aebd9544be4eeb621fea8353d92e4c8584a0254104d8f1a48421389da5160"
+    },
+    "docs/benchmark_evidence/chasedb1_subject_partition_verification.json": {
+      "size_bytes": 1167,
+      "sha256": "fdb5fbe923f9dba3ef5de95edb91c427075e56a7819376f1c31258c6bae8ffd3"
+    },
+    "docs/benchmark_evidence/significance_per_dataset.csv": {
+      "size_bytes": 4513,
+      "sha256": "3ec2a277cf504389fea96ca61cfc0abc91ee8de791dc0289dfd886c4c37356f7"
+    },
+    "docs/benchmark_evidence/significance_report.csv": {
+      "size_bytes": 990,
+      "sha256": "0429cb6b1f901e1190d603cd7e5f52179c88c2f225be024f40b17b73d5d1828e"
+    },
+    "docs/benchmark_evidence/significance_ablation_drive.csv": {
+      "size_bytes": 1388,
+      "sha256": "7f62978cb20e7c955e90875c799dd23a9dd4ad53825cb6ec80096972da0f4386"
+    },
+    "docs/benchmark_evidence/drive_amsdnet_m2_sealed_test_10seeds.csv": {
+      "size_bytes": 4326,
+      "sha256": "1a961d10ad9287a4feb0b97016a5e7306eb42557c658bd20f772d2a7e14a0d5c"
+    },
+    "docs/benchmark_evidence/drive_fsgnet_official_sealed_test_10seeds.csv": {
+      "size_bytes": 4330,
+      "sha256": "cafacf6c732f6cd5ea7d1686bac7b0a15afc4b0ad401df9b9f0b2d9412bc896a"
+    },
+    "docs/benchmark_evidence/amsdnet_m2_paired_seeds_chasedb1_hrf.csv": {
+      "size_bytes": 6948,
+      "sha256": "d4bb93c7d5f4af191360f40ab5fd20e4b6d3d8f57a50d1dd88a21189eb0466af"
+    },
+    "docs/benchmark_evidence/fsgnet_official_paired_seeds_chasedb1_hrf.csv": {
+      "size_bytes": 6848,
+      "sha256": "fe36d9b3c73d5e44c0ee51dfdf01d9a5a333b0008f0bf06227eecb7b0af9bb0c"
+    },
+    "docs/benchmark_evidence/component_ablation_drive_10seeds/ablation_drive_sealed_runs.csv": {
+      "size_bytes": 14766,
+      "sha256": "558cafbf37e93e403c221fa7edb4ef30147479acf0b1ab44e38f073db15d9a74"
+    },
+    "docs/benchmark_evidence/component_ablation_drive_10seeds/ablation_summary_vs_m2.csv": {
+      "size_bytes": 541,
+      "sha256": "08f45a98f793d68f404dc95395f823960aa9ee031f3ddd4c6852f1eb07198d32"
+    },
+    "docs/benchmark_evidence/component_ablation_drive_10seeds/ablation_pairwise_comparisons.csv": {
+      "size_bytes": 5722,
+      "sha256": "1a9299622ce87254410b2db180527f1f6bc9ff5a7db61bd1e156a05090d54102"
+    },
+    "docs/benchmark_evidence/figure_qualitative_comparison_4cohorts.png": {
+      "size_bytes": 2164364,
+      "sha256": "2130cef90ebf428c42d29baf3e0db150c5b6650589ed0589106ef09ff0f08fb4"
+    },
+    "docs/ijies_v2_figures/fig1_amsdnet_m2_lite_architecture.png": {
+      "size_bytes": 947083,
+      "sha256": "c07e4db499e3e0900f54887b3853670fff5e9944b15501ffa7f8aa13c60662d2"
+    },
+    "docs/ijies_v2_figures/fig2_four_datasets_generalization_barchart_en.png": {
+      "size_bytes": 359188,
+      "sha256": "26a8bafc83d1195fce2d8f325337e0c1b2d650fa564c18187f6bdcc9345febc7"
+    },
+    "docs/ijies_v2_figures/fig_protocol_training_inference_en.png": {
+      "size_bytes": 1365058,
+      "sha256": "d120f9525e540dddd907563a9b42e22e5101977eec86bbd558378f3f371e292b"
+    },
+    "THIRD_PARTY_NOTICES.md": {
+      "size_bytes": 2670,
+      "sha256": "54c8b5a2f7d0937b686e5a83c0b038102e7eeb7e342434174ab919a12dc92832"
+    },
+    "CITATION.cff": {
+      "size_bytes": 370,
+      "sha256": "b195cb8ae3525874e6791485f8045c62c3d70e04139d6280b6441067b1860628"
+    },
+    ".gitignore": {
+      "size_bytes": 1141,
+      "sha256": "d9df6fe498cfc0a3f14646ee18654443282de6d9dadb09109c5aa4ae81b32de2"
+    },
+    "src/models/__init__.py": {
+      "size_bytes": 3033,
+      "sha256": "a9d44623c6364e3e1edfe13b558ecc5385f4eed9d8dbd74180f37c7e19c7cad8"
+    },
+    "src/cv/upstream_fsg.py": {
+      "size_bytes": 1742,
+      "sha256": "71c244375fd761a8230f1419aca9e9d198a5abe6a22f993ebb1f28ec747bedba"
+    },
+    "src/cv/stable_fsg.py": {
+      "size_bytes": 3153,
+      "sha256": "8c3af1c287eacd158847b9790b87df509d99ed76bd5e7142d96290f54cfa5bb2"
+    },
+    "scripts/export_colab_audit_bundle.py": {
+      "size_bytes": 40505,
+      "sha256": "4caeb96a61889fd388aba0cca4f2f09360f425a1dd84a09665f383d284dc2724"
+    },
+    "scripts/setup_upstream_fsgnet.py": {
+      "size_bytes": 3786,
+      "sha256": "d96b3bc0f2a2a644edc4ac945226b174feabe931151cfd934fd4467ae7067b46"
+    },
+    "scripts/README.md": {
+      "size_bytes": 2513,
+      "sha256": "54944f7cdb1aa5f0b1a8d864ce401bd2f9deb09b29002e5c2fb3596ad117ab08"
+    },
+    "docs/benchmark_evidence/checkpoint_inventory.json": {
+      "size_bytes": 64398,
+      "sha256": "7f0e8163adc86ac46da5d340398963fbaa1023c133cc748c17f16bb6493b8a03"
+    },
+    "docs/benchmark_evidence/component_ablation_drive_10seeds/README.md": {
+      "size_bytes": 5930,
+      "sha256": "a90fb795159cc827935c050db6c0d0860b3cbbc19391da596afd539fd1f0cb70"
+    },
+    ".gitattributes": {
+      "size_bytes": 281,
+      "sha256": "be29db639c32927ad32281ea3bdedf607f4ee74f03f9bb8e8e9d435c9b9b6040"
+    }
+  },
+  "release_tag": "v2.0.0-ijies"
+}

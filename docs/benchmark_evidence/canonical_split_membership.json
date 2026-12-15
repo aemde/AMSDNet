@@ -1,0 +1,826 @@
+{
+  "schema_version": "2026-12-15-split-membership-v3",
+  "generated_from": "docs/benchmark_evidence/manifests_and_metrics/{DRIVE,STARE,CHASE_DB1,HRF} + chasedb1_subject_partition_verification.json",
+  "note_on_missing_checkpoints": "This source archive omits binary .pth weights (~40.5-64.3 MiB/run x 60 runs) to stay lightweight; all per-run histories, manifests, val_metrics, per-sample CSVs, and split definitions are included.",
+  "mask_resampling_note_src_data_dataset_py": {
+    "require_fov_true_datasets": [
+      "DRIVE"
+    ],
+    "require_fov_false_datasets": [
+      "STARE",
+      "CHASE_DB1",
+      "HRF"
+    ],
+    "implementation_lines_274_276": "Image.Resampling.NEAREST if self.require_fov else Image.Resampling.BILINEAR followed by > 127 binary thresholding",
+    "spatial_resizing_impact": {
+      "DRIVE": "565x584 -> padded to 608x608 (zero spatial downscaling; NEAREST)",
+      "STARE": "700x605 -> padded to 704x704 (zero spatial downscaling; padding only in center_pad_pil)",
+      "CHASE_DB1": "999x960 -> aspect-ratio resized within 960x960 canvas and centered/padded to 960x960 (BILINEAR + >127 threshold applied identically to both AMSD-Net and FSG-Net)",
+      "HRF": "3504x2336 -> aspect-ratio resized within 1344x1344 canvas and centered/padded to 1344x1344 (BILINEAR + >127 threshold applied identically to both AMSD-Net and FSG-Net)"
+    }
+  },
+  "datasets": {
+    "DRIVE": {
+      "split_protocol": "3way_train16_innerval4_sealedtest20",
+      "runs_verified": 30,
+      "official_test_untouched_during_train_val_verified": true,
+      "train_count": 16,
+      "train_image_ids": [
+        "21_training",
+        "22_training",
+        "23_training",
+        "24_training",
+        "25_training",
+        "26_training",
+        "27_training",
+        "28_training",
+        "29_training",
+        "30_training",
+        "31_training",
+        "32_training",
+        "33_training",
+        "35_training",
+        "36_training",
+        "37_training"
+      ],
+      "inner_val_count": 4,
+      "inner_val_image_ids": [
+        "34_training",
+        "38_training",
+        "39_training",
+        "40_training"
+      ],
+      "sealed_official_test_count": 20,
+      "sealed_official_test_image_ids": [
+        "01_test",
+        "02_test",
+        "03_test",
+        "04_test",
+        "05_test",
+        "06_test",
+        "07_test",
+        "08_test",
+        "09_test",
+        "10_test",
+        "11_test",
+        "12_test",
+        "13_test",
+        "14_test",
+        "15_test",
+        "16_test",
+        "17_test",
+        "18_test",
+        "19_test",
+        "20_test"
+      ],
+      "selection_rule": "best_epoch (tau=0.50) and tau* swept exclusively on the 4 inner_val_image_ids, then frozen for one-shot evaluation on the 20 sealed_official_test_image_ids"
+    },
+    "CHASE_DB1": {
+      "split_protocol": "2way_train_eval_subject_disjoint",
+      "runs_verified": 10,
+      "train_count": 14,
+      "train_subjects": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "train_sample_ids": [
+        "sample_011_input",
+        "sample_012_input",
+        "sample_021_input",
+        "sample_022_input",
+        "sample_031_input",
+        "sample_032_input",
+        "sample_041_input",
+        "sample_042_input",
+        "sample_051_input",
+        "sample_052_input",
+        "sample_061_input",
+        "sample_062_input",
+        "sample_071_input",
+        "sample_072_input"
+      ],
+      "eval_count": 14,
+      "eval_subjects": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "eval_sample_ids": [
+        "sample_081_input",
+        "sample_082_input",
+        "sample_091_input",
+        "sample_092_input",
+        "sample_101_input",
+        "sample_102_input",
+        "sample_111_input",
+        "sample_112_input",
+        "sample_121_input",
+        "sample_122_input",
+        "sample_131_input",
+        "sample_132_input",
+        "sample_141_input",
+        "sample_142_input"
+      ],
+      "subject_overlap_count": 0,
+      "selection_rule": "2-way evaluation split: best_epoch (tau=0.50) and tau* selected on eval_sample_ids identically for AMSD-Net and FSG-Net; fixed tau=0.50 and threshold-free AUC-ROC also reported"
+    },
+    "STARE": {
+      "split_protocol": "2way_train_eval",
+      "runs_verified": 10,
+      "eval_count": 10,
+      "eval_sample_ids": [
+        "im0162",
+        "im0163",
+        "im0235",
+        "im0236",
+        "im0239",
+        "im0240",
+        "im0255",
+        "im0291",
+        "im0319",
+        "im0324"
+      ],
+      "train_count": 10,
+      "train_sample_ids_serialization_note": "Verified 10 training sample IDs from the pre-partitioned STARE/train/input directory, disjoint from the 10 eval_sample_ids in per_sample_val_metrics.csv.",
+      "selection_rule": "2-way evaluation split: best_epoch (tau=0.50) and tau* selected on eval_sample_ids identically for AMSD-Net and FSG-Net; fixed tau=0.50 and threshold-free AUC-ROC also reported",
+      "train_sample_ids": [
+        "im0001",
+        "im0002",
+        "im0003",
+        "im0004",
+        "im0005",
+        "im0044",
+        "im0077",
+        "im0081",
+        "im0082",
+        "im0139"
+      ],
+      "train_samples_verified": [
+        {
+          "id": "im0001",
+          "input_filename": "im0001.ppm",
+          "input_sha256": "2eb0309a2dfba4ebcbf9e4b34557c6099c6acfb777b0a4e41033f1220fa51f03",
+          "label_filename": "im0001.ah.ppm",
+          "label_sha256": "99264502e9b2656da06258f0e5b4d199cb6e4acc9e54ade8edbf228e0b7235a3"
+        },
+        {
+          "id": "im0002",
+          "input_filename": "im0002.ppm",
+          "input_sha256": "a1d19e5b2b0a3dd652bade1fe0ff44256f7f974a1df598b887de8d3c641d45ac",
+          "label_filename": "im0002.ah.ppm",
+          "label_sha256": "68d3ddc8a9e8d735c290b6b9266988f4dc9beee00290f7a57a19f445dc6e9e3a"
+        },
+        {
+          "id": "im0003",
+          "input_filename": "im0003.ppm",
+          "input_sha256": "198e35afd19328cf407e8d69d34f398b1ac69d58a1d2e0b2334a83a31ae01e19",
+          "label_filename": "im0003.ah.ppm",
+          "label_sha256": "4c8f2bdac707ed2dcab9ec3cbe2aa630d4578217eab138ca55e6bd2f9da983fd"
+        },
+        {
+          "id": "im0004",
+          "input_filename": "im0004.ppm",
+          "input_sha256": "f14e0f867ad1419d5c3aca250bda31226ec7369c2d175df2cd1344316afca7d1",
+          "label_filename": "im0004.ah.ppm",
+          "label_sha256": "d703b32b437bfb221643c29df149fff6cc4eb83ef90beda2b92ea6d81dac9c0f"
+        },
+        {
+          "id": "im0005",
+          "input_filename": "im0005.ppm",
+          "input_sha256": "29b4e5f056fa128553a900fc033f7894f25bed8da2fa05ed8f29bda34ed2695c",
+          "label_filename": "im0005.ah.ppm",
+          "label_sha256": "8bcfddbf052ad40a1d132568e90816b6d71a9c6783c8f7e86dac579d6860af99"
+        },
+        {
+          "id": "im0044",
+          "input_filename": "im0044.ppm",
+          "input_sha256": "8d87d79af3689138f890d90509917cd942b39a8c5a44538d253f9b44844835fc",
+          "label_filename": "im0044.ah.ppm",
+          "label_sha256": "b30f93235568b9f9e2a5c36e1cd5c03ab8c91542797bdb190fda03a923e2df12"
+        },
+        {
+          "id": "im0077",
+          "input_filename": "im0077.ppm",
+          "input_sha256": "d820b45001fb970ad2d9a28e0751d58830903a1ab428d961eb1ad6d01bee9ef0",
+          "label_filename": "im0077.ah.ppm",
+          "label_sha256": "af05ba923d68bd51e12b587ba2e31bf7a2bef1f82a2f5733fdc7cca3c889714c"
+        },
+        {
+          "id": "im0081",
+          "input_filename": "im0081.ppm",
+          "input_sha256": "def4aa59a261edf61ba1e37244db46b11d2c0e9be5d69c1afe38c21813147280",
+          "label_filename": "im0081.ah.ppm",
+          "label_sha256": "cf6c32afc6eec6834933a07b420604f04b66aeeea533cd2a236d9ae1320885a4"
+        },
+        {
+          "id": "im0082",
+          "input_filename": "im0082.ppm",
+          "input_sha256": "6647e231d825aa2d427856863d967da38c85884bac562e045de06771050d7d36",
+          "label_filename": "im0082.ah.ppm",
+          "label_sha256": "46681147cb1799d2584f1d655c1a45b39ef6b8d284fc4327052ade662039b044"
+        },
+        {
+          "id": "im0139",
+          "input_filename": "im0139.ppm",
+          "input_sha256": "d1673fc7c4f4c4b0b5aa993b6bc1fc7a09492af1db1fb57c66b642b89ad885c5",
+          "label_filename": "im0139.ah.ppm",
+          "label_sha256": "0f6aa0a0652d17e981942c769ec04b2912ae48140d3fe13ddfa3c17545fbe0d7"
+        }
+      ],
+      "eval_samples_verified": [
+        {
+          "id": "im0162",
+          "input_filename": "im0162.ppm",
+          "input_sha256": "9bac81dd2eb10ad2c09643b8e53a353c881736a277de408fef1b69caf4678a23",
+          "label_filename": "im0162.ah.ppm",
+          "label_sha256": "2d89fef36cb64b74dfbad20da32f2205c68c7361e6c2871b7f7ef8558a1782f5"
+        },
+        {
+          "id": "im0163",
+          "input_filename": "im0163.ppm",
+          "input_sha256": "99338d95af25a736ce09340e3087f40135d112a8aaee0f5c3a726f926064386e",
+          "label_filename": "im0163.ah.ppm",
+          "label_sha256": "97794fd65946fafb9388e4b7734e934934d9d872b4b25eefdf1e09972e2e4ecb"
+        },
+        {
+          "id": "im0235",
+          "input_filename": "im0235.ppm",
+          "input_sha256": "e601616d844febf0e8596fe809505f37ecdc804e4604bd6cd9588a077e042c5e",
+          "label_filename": "im0235.ah.ppm",
+          "label_sha256": "c524ffe368911a1e0079bf2cf7ec2f91ca88760cd1d5fe25afd0476cbf7d67c2"
+        },
+        {
+          "id": "im0236",
+          "input_filename": "im0236.ppm",
+          "input_sha256": "721dab89736d6a884c1664f226d0ab634b56ebcc847a0dac6cf8012ff2494d7c",
+          "label_filename": "im0236.ah.ppm",
+          "label_sha256": "c3ea3d0523aa9c5e31cfa6052774a339aa19ecf37d29213336521b4c67c10be2"
+        },
+        {
+          "id": "im0239",
+          "input_filename": "im0239.ppm",
+          "input_sha256": "249dbc55de72f383d4f29f15a2350bc99edf154f49a46ea659e1861f27f08ae3",
+          "label_filename": "im0239.ah.ppm",
+          "label_sha256": "0b76a88c54b103377eb768d6af15260f8d564af9f8990f59ec2e7e8aa79592f8"
+        },
+        {
+          "id": "im0240",
+          "input_filename": "im0240.ppm",
+          "input_sha256": "8129b59ee48456c9740b13b464a968b39542384cdca4a106acc3f0052285488a",
+          "label_filename": "im0240.ah.ppm",
+          "label_sha256": "1ed74fe135a14061d73dfe7c02b0a7a6ca935524f09d3f97cb6141976b1b9d70"
+        },
+        {
+          "id": "im0255",
+          "input_filename": "im0255.ppm",
+          "input_sha256": "af9814bab1e4814770d8d77e0a0758d685c9903804709d27c2c27391809b79dd",
+          "label_filename": "im0255.ah.ppm",
+          "label_sha256": "5c8cc626aa48e366afe3a457158f3ab36f007a8ef0260e9591e3bf5649accd17"
+        },
+        {
+          "id": "im0291",
+          "input_filename": "im0291.ppm",
+          "input_sha256": "cc735e5d895da14fe5638e679baaaf4f5a5f52c3af5f1d18740cf9931c2f6552",
+          "label_filename": "im0291.ah.ppm",
+          "label_sha256": "8110498ebd349a12f0beca1454d4824c9b0f8b00365a7f771f0aa8b0c622ff7c"
+        },
+        {
+          "id": "im0319",
+          "input_filename": "im0319.ppm",
+          "input_sha256": "5f920e5af04d375d172155bc942214d4e46969a28319c75964b82577b5b910d1",
+          "label_filename": "im0319.ah.ppm",
+          "label_sha256": "539272ffb17f8c12dd35994f0eabaf6c11b0d4e031b76cba4849c7839bd35335"
+        },
+        {
+          "id": "im0324",
+          "input_filename": "im0324.ppm",
+          "input_sha256": "b04486b45950698f96c857cfce5befc1753655f835bee03589f5c914c0e4de0c",
+          "label_filename": "im0324.ah.ppm",
+          "label_sha256": "518c8b860f8cb082832875bb870263bfd9b94cd5cda7e23483ef96239733ec9d"
+        }
+      ],
+      "provenance_source": "Verified directly against canonical STARE partition files (Hoover .ah manual vessel labels; 0 overlap between 10 train and 10 eval IDs)."
+    },
+    "HRF": {
+      "split_protocol": "2way_train_eval",
+      "runs_verified": 10,
+      "eval_count": 21,
+      "eval_sample_ids": [
+        "sample_091_input",
+        "sample_092_input",
+        "sample_093_input",
+        "sample_101_input",
+        "sample_102_input",
+        "sample_103_input",
+        "sample_111_input",
+        "sample_112_input",
+        "sample_113_input",
+        "sample_121_input",
+        "sample_122_input",
+        "sample_123_input",
+        "sample_131_input",
+        "sample_132_input",
+        "sample_133_input",
+        "sample_141_input",
+        "sample_142_input",
+        "sample_143_input",
+        "sample_151_input",
+        "sample_152_input",
+        "sample_153_input"
+      ],
+      "train_count": 24,
+      "train_sample_ids_serialization_note": "Verified 24 training sample IDs (Subjects 01-08) from hrf_fixed_mapping.csv / HRF_FIXED/train/input, disjoint from the 21 eval_sample_ids (Subjects 09-15).",
+      "selection_rule": "2-way evaluation split: best_epoch (tau=0.50) and tau* selected on eval_sample_ids identically for AMSD-Net and FSG-Net; fixed tau=0.50 and threshold-free AUC-ROC also reported",
+      "train_sample_ids": [
+        "sample_011_input",
+        "sample_012_input",
+        "sample_013_input",
+        "sample_021_input",
+        "sample_022_input",
+        "sample_023_input",
+        "sample_031_input",
+        "sample_032_input",
+        "sample_033_input",
+        "sample_041_input",
+        "sample_042_input",
+        "sample_043_input",
+        "sample_051_input",
+        "sample_052_input",
+        "sample_053_input",
+        "sample_061_input",
+        "sample_062_input",
+        "sample_063_input",
+        "sample_071_input",
+        "sample_072_input",
+        "sample_073_input",
+        "sample_081_input",
+        "sample_082_input",
+        "sample_083_input"
+      ],
+      "train_samples_verified": [
+        {
+          "sample_id": "sample_011_input",
+          "key": "011",
+          "original_input_filename": "01_dr.JPG",
+          "original_label_filename": "01_dr.tif",
+          "standardized_input_filename": "sample_011_input.jpg",
+          "standardized_label_filename": "sample_011_label.tif",
+          "input_sha256": "57b8234f1e51bb0d9f9dfc5c9ef25fa1fb8165a2bb5f5fb78f4b34f15d860a44",
+          "label_sha256": "83462024577f88f8c04631c0a49f75eca7240898aaf683a95e1af46f20a8eb33"
+        },
+        {
+          "sample_id": "sample_012_input",
+          "key": "012",
+          "original_input_filename": "01_g.jpg",
+          "original_label_filename": "01_g.tif",
+          "standardized_input_filename": "sample_012_input.jpg",
+          "standardized_label_filename": "sample_012_label.tif",
+          "input_sha256": "6728248b3072f93066e81341cc35ff35a0f6a453b924a77864a2af73b1e49fb5",
+          "label_sha256": "4d0acd4881c707f35cb686c3b88ed3fda1fe5fe6601e6f236912d59a716677d9"
+        },
+        {
+          "sample_id": "sample_013_input",
+          "key": "013",
+          "original_input_filename": "01_h.jpg",
+          "original_label_filename": "01_h.tif",
+          "standardized_input_filename": "sample_013_input.jpg",
+          "standardized_label_filename": "sample_013_label.tif",
+          "input_sha256": "ca0de3eb5fba5819d71c51927ee58112e00bb47bf43baa252c6f099bc4175aa9",
+          "label_sha256": "93abeb55a48c308cde1951a5a3d215934540ab8c4caeafa24e291cd199754cce"
+        },
+        {
+          "sample_id": "sample_021_input",
+          "key": "021",
+          "original_input_filename": "02_dr.JPG",
+          "original_label_filename": "02_dr.tif",
+          "standardized_input_filename": "sample_021_input.jpg",
+          "standardized_label_filename": "sample_021_label.tif",
+          "input_sha256": "447a5b2f0339f6ec11c351438751e39db74542a218b9613c3c18deabdc96d8c2",
+          "label_sha256": "41e8377fe3ef690c0b03041fc476d88656ead9fe54a1d368b4c6630280785dce"
+        },
+        {
+          "sample_id": "sample_022_input",
+          "key": "022",
+          "original_input_filename": "02_g.jpg",
+          "original_label_filename": "02_g.tif",
+          "standardized_input_filename": "sample_022_input.jpg",
+          "standardized_label_filename": "sample_022_label.tif",
+          "input_sha256": "1a9df6adbcf76480909fee4a8b0eb254b1f0f231f7ab909d089dd0fc73c1174b",
+          "label_sha256": "03440ea40c009a415641352500129aca9a0e141adbcb79edd008e4f617228e0d"
+        },
+        {
+          "sample_id": "sample_023_input",
+          "key": "023",
+          "original_input_filename": "02_h.jpg",
+          "original_label_filename": "02_h.tif",
+          "standardized_input_filename": "sample_023_input.jpg",
+          "standardized_label_filename": "sample_023_label.tif",
+          "input_sha256": "53a01a2fa00f77bb905a733622cbc43a9977ceaf9aa591c9f234f83d86496437",
+          "label_sha256": "e3f4d876c8ebe2ed033455a8b34bd76f238025c30da2c7016c40463981a2d211"
+        },
+        {
+          "sample_id": "sample_031_input",
+          "key": "031",
+          "original_input_filename": "03_dr.JPG",
+          "original_label_filename": "03_dr.tif",
+          "standardized_input_filename": "sample_031_input.jpg",
+          "standardized_label_filename": "sample_031_label.tif",
+          "input_sha256": "0ac05b29c1525cffae9b9c2a6324e1f4eaec0b66fb8ad1d88ea880d373b3f7ab",
+          "label_sha256": "f12ae0e9b2074f1a9a64c484ada110879ab29748f32be2b60ac5137826e03c60"
+        },
+        {
+          "sample_id": "sample_032_input",
+          "key": "032",
+          "original_input_filename": "03_g.jpg",
+          "original_label_filename": "03_g.tif",
+          "standardized_input_filename": "sample_032_input.jpg",
+          "standardized_label_filename": "sample_032_label.tif",
+          "input_sha256": "85d35136aa0d7cfea9fa9e565ab7f70d387e721e9b90ef33cc47a2e04816936f",
+          "label_sha256": "62930b40186eda1193c87e1977857c008af9494ace1a05ea9454576510341a0d"
+        },
+        {
+          "sample_id": "sample_033_input",
+          "key": "033",
+          "original_input_filename": "03_h.jpg",
+          "original_label_filename": "03_h.tif",
+          "standardized_input_filename": "sample_033_input.jpg",
+          "standardized_label_filename": "sample_033_label.tif",
+          "input_sha256": "20c03d03c7775861ccf6313d975143be352a6b8490af1f0edb5b4b5762daf701",
+          "label_sha256": "3d09ae708fc1ff28e3b2a345b3f4deb8bdee2e2d6f56ae82d62402bc262105df"
+        },
+        {
+          "sample_id": "sample_041_input",
+          "key": "041",
+          "original_input_filename": "04_dr.JPG",
+          "original_label_filename": "04_dr.tif",
+          "standardized_input_filename": "sample_041_input.jpg",
+          "standardized_label_filename": "sample_041_label.tif",
+          "input_sha256": "fe88e393458517106271cd5028af62be5364e2e9e8d853c6f96b70f99728df34",
+          "label_sha256": "affdae69696322e98d925a4c5b7c9f5964200701da9b474d5dddb9fbb7cc327d"
+        },
+        {
+          "sample_id": "sample_042_input",
+          "key": "042",
+          "original_input_filename": "04_g.jpg",
+          "original_label_filename": "04_g.tif",
+          "standardized_input_filename": "sample_042_input.jpg",
+          "standardized_label_filename": "sample_042_label.tif",
+          "input_sha256": "0a0971e4a915824b1b16994fa6edb0835667cecc1d49f8a7216631b32ca6634c",
+          "label_sha256": "5c298c29112ca5e6d30568342f821d0c65ac83331fa3b8eb0e76fcdc5e7cef1f"
+        },
+        {
+          "sample_id": "sample_043_input",
+          "key": "043",
+          "original_input_filename": "04_h.jpg",
+          "original_label_filename": "04_h.tif",
+          "standardized_input_filename": "sample_043_input.jpg",
+          "standardized_label_filename": "sample_043_label.tif",
+          "input_sha256": "76da8e6cfe70b6f1912c5e63f2be26dafea8aed5e8c25d8c7366f6d57046c140",
+          "label_sha256": "5eccbb35bd192f908b393c71656bbc8ba93efec6b0f8431b34808f66ea31f01e"
+        },
+        {
+          "sample_id": "sample_051_input",
+          "key": "051",
+          "original_input_filename": "05_dr.JPG",
+          "original_label_filename": "05_dr.tif",
+          "standardized_input_filename": "sample_051_input.jpg",
+          "standardized_label_filename": "sample_051_label.tif",
+          "input_sha256": "3b3d6904e22ae8584bfc8cb07019c03efa0195e7228bcfe21aca09e76c86c599",
+          "label_sha256": "754b04a98d63bdf9845ae3237c3f0026dcb4f1283cc5f6bb9d3724519cf2e772"
+        },
+        {
+          "sample_id": "sample_052_input",
+          "key": "052",
+          "original_input_filename": "05_g.jpg",
+          "original_label_filename": "05_g.tif",
+          "standardized_input_filename": "sample_052_input.jpg",
+          "standardized_label_filename": "sample_052_label.tif",
+          "input_sha256": "8968f5ea735b7f63f2c50520632984aa10f68d3afecdea28636a0059992ad855",
+          "label_sha256": "d18e495ae040703e757796da74e23e2ab301f5ea8dffadde60f06810f787b27c"
+        },
+        {
+          "sample_id": "sample_053_input",
+          "key": "053",
+          "original_input_filename": "05_h.jpg",
+          "original_label_filename": "05_h.tif",
+          "standardized_input_filename": "sample_053_input.jpg",
+          "standardized_label_filename": "sample_053_label.tif",
+          "input_sha256": "ae26b4514fdbc451ef3cf64408c42a33a537aca3603e62713f8d5d6d88832fbb",
+          "label_sha256": "bcb174ee439632d6e8ec800eebe8f5f2108d372913f15631f14f9e5c13832e76"
+        },
+        {
+          "sample_id": "sample_061_input",
+          "key": "061",
+          "original_input_filename": "06_dr.JPG",
+          "original_label_filename": "06_dr.tif",
+          "standardized_input_filename": "sample_061_input.jpg",
+          "standardized_label_filename": "sample_061_label.tif",
+          "input_sha256": "7ac107ca84af7fcc02dd2ea2f83a7dd1dbdc40148c8140ab26dd178f32db03e4",
+          "label_sha256": "cd1c6461a2be3773ce2be5449101cca6df9c5e8f6d69d716978385b2917271ab"
+        },
+        {
+          "sample_id": "sample_062_input",
+          "key": "062",
+          "original_input_filename": "06_g.jpg",
+          "original_label_filename": "06_g.tif",
+          "standardized_input_filename": "sample_062_input.jpg",
+          "standardized_label_filename": "sample_062_label.tif",
+          "input_sha256": "2f676da54b3782d4dcfb53d1178ffb0e2f6ebc95cac69ed3fa2c9c654e63f468",
+          "label_sha256": "2e30ae67de91ad0d1308e243187cdae844f58e2357dfdf1776e1d94fef55be0a"
+        },
+        {
+          "sample_id": "sample_063_input",
+          "key": "063",
+          "original_input_filename": "06_h.jpg",
+          "original_label_filename": "06_h.tif",
+          "standardized_input_filename": "sample_063_input.jpg",
+          "standardized_label_filename": "sample_063_label.tif",
+          "input_sha256": "6b8e1bdc956c4b19965f20e2c03b338ce14cf9c0d257812604d8d9b1c48fab55",
+          "label_sha256": "ad5a3120e8d975184a7d2b8cdc904681fc3b671b63194edf6b8f93f02fdf412d"
+        },
+        {
+          "sample_id": "sample_071_input",
+          "key": "071",
+          "original_input_filename": "07_dr.JPG",
+          "original_label_filename": "07_dr.tif",
+          "standardized_input_filename": "sample_071_input.jpg",
+          "standardized_label_filename": "sample_071_label.tif",
+          "input_sha256": "e4557d2af60c177b5145edcee95f3e6fc095dae5bd40e4c0e3e12461eba4f6c2",
+          "label_sha256": "2f627a72092959ea49621540425bb58088afb16e93e55cce5f4a6d6beb95d3bd"
+        },
+        {
+          "sample_id": "sample_072_input",
+          "key": "072",
+          "original_input_filename": "07_g.jpg",
+          "original_label_filename": "07_g.tif",
+          "standardized_input_filename": "sample_072_input.jpg",
+          "standardized_label_filename": "sample_072_label.tif",
+          "input_sha256": "58035484d39f5666062aba1fcbf1d9d9b3c420d4b6657b31dd691f7f973e57b2",
+          "label_sha256": "706b2a09ac131c424c40eac072c9da9905a4929af28212da0d811f85588daa3b"
+        },
+        {
+          "sample_id": "sample_073_input",
+          "key": "073",
+          "original_input_filename": "07_h.jpg",
+          "original_label_filename": "07_h.tif",
+          "standardized_input_filename": "sample_073_input.jpg",
+          "standardized_label_filename": "sample_073_label.tif",
+          "input_sha256": "9a8a1d1e7fca1cd641cd1b394aee33252d691117cd2710b4368ec6f8cfed7f9a",
+          "label_sha256": "c5aaab4b015a97f7258a7086a6df05ad5cab6eb34edbb1727add87a4359e7318"
+        },
+        {
+          "sample_id": "sample_081_input",
+          "key": "081",
+          "original_input_filename": "08_dr.JPG",
+          "original_label_filename": "08_dr.tif",
+          "standardized_input_filename": "sample_081_input.jpg",
+          "standardized_label_filename": "sample_081_label.tif",
+          "input_sha256": "ce59d5623aff5b2d509257d1b285366fbdb472992c92beedd8c74c63ee531eef",
+          "label_sha256": "203784d1294b81cb7726817e8d293689922b6b7bd810c372ffbac9013af57a9a"
+        },
+        {
+          "sample_id": "sample_082_input",
+          "key": "082",
+          "original_input_filename": "08_g.jpg",
+          "original_label_filename": "08_g.tif",
+          "standardized_input_filename": "sample_082_input.jpg",
+          "standardized_label_filename": "sample_082_label.tif",
+          "input_sha256": "347e6026198b61db2e9559f953b2c06c886f358853890f475eac974dc0978628",
+          "label_sha256": "992adf8a4a393c97f701e71c9ada04f85b906452973b7bedf913d051c5891fdd"
+        },
+        {
+          "sample_id": "sample_083_input",
+          "key": "083",
+          "original_input_filename": "08_h.jpg",
+          "original_label_filename": "08_h.tif",
+          "standardized_input_filename": "sample_083_input.jpg",
+          "standardized_label_filename": "sample_083_label.tif",
+          "input_sha256": "c330ebaeb67884a2c7e8083278f9910a0d95344132c7293e5c9a89e3549667b1",
+          "label_sha256": "0c24d6196087de449ef6eb09c3f8eddcf37a4485f8e811bccdbd2e20fa735802"
+        }
+      ],
+      "eval_samples_verified": [
+        {
+          "sample_id": "sample_091_input",
+          "key": "091",
+          "original_input_filename": "09_dr.JPG",
+          "original_label_filename": "09_dr.tif",
+          "standardized_input_filename": "sample_091_input.jpg",
+          "standardized_label_filename": "sample_091_label.tif",
+          "input_sha256": "e310849a07d5d58e2cfeaa3ab9731086206c05cbb848a6708f7da0980c89ccbc",
+          "label_sha256": "5675472e072b026f194237286144dc52b699e6485fa0a3aa899da4b59174225c"
+        },
+        {
+          "sample_id": "sample_092_input",
+          "key": "092",
+          "original_input_filename": "09_g.jpg",
+          "original_label_filename": "09_g.tif",
+          "standardized_input_filename": "sample_092_input.jpg",
+          "standardized_label_filename": "sample_092_label.tif",
+          "input_sha256": "7e0fc499827b033233d9ebd3f658738d31787944aabb7b206eecadda66e048fd",
+          "label_sha256": "93cd2129ffa3a50a0727ebb60a0401a4de72f0cfe57b4991b2570742a7782420"
+        },
+        {
+          "sample_id": "sample_093_input",
+          "key": "093",
+          "original_input_filename": "09_h.jpg",
+          "original_label_filename": "09_h.tif",
+          "standardized_input_filename": "sample_093_input.jpg",
+          "standardized_label_filename": "sample_093_label.tif",
+          "input_sha256": "7b3ab6448a2224af5752b443ef0c2e010fa7d12e5a60668c089f652dac036b01",
+          "label_sha256": "9fdbcfc6628bf726ce05dbdcda35978e9944a594d80db086b0d4e5094ebdb5db"
+        },
+        {
+          "sample_id": "sample_101_input",
+          "key": "101",
+          "original_input_filename": "10_dr.JPG",
+          "original_label_filename": "10_dr.tif",
+          "standardized_input_filename": "sample_101_input.jpg",
+          "standardized_label_filename": "sample_101_label.tif",
+          "input_sha256": "ccac5196c9dd839fbb14b14fff087cf9418b789efd64750e6de91d3262f384a9",
+          "label_sha256": "75e673d618a23a4bb86d979b3655b6338b4e594251d93cd527858631b391c4a0"
+        },
+        {
+          "sample_id": "sample_102_input",
+          "key": "102",
+          "original_input_filename": "10_g.jpg",
+          "original_label_filename": "10_g.tif",
+          "standardized_input_filename": "sample_102_input.jpg",
+          "standardized_label_filename": "sample_102_label.tif",
+          "input_sha256": "bd499771d538e42e4a7f2afd28743db3cc7124ee90de8a68bf091eb0712e0f01",
+          "label_sha256": "3637d4e45441843b55237e7edc5bdec86d4d39e2f68147e1005feaa5938f84ea"
+        },
+        {
+          "sample_id": "sample_103_input",
+          "key": "103",
+          "original_input_filename": "10_h.jpg",
+          "original_label_filename": "10_h.tif",
+          "standardized_input_filename": "sample_103_input.jpg",
+          "standardized_label_filename": "sample_103_label.tif",
+          "input_sha256": "777f7530a7003fe47074a7efbfe341fd55668ec73d5342aae4fb93a9362270a0",
+          "label_sha256": "f3157181a43bc5e082045f035354a21006c51bfdc53aaedcc04646c2d80249c6"
+        },
+        {
+          "sample_id": "sample_111_input",
+          "key": "111",
+          "original_input_filename": "11_dr.JPG",
+          "original_label_filename": "11_dr.tif",
+          "standardized_input_filename": "sample_111_input.jpg",
+          "standardized_label_filename": "sample_111_label.tif",
+          "input_sha256": "1bc2f08bd3f46ec6d64ea918098a50eef9f00b2eb62e1e628df2588a17b16b2b",
+          "label_sha256": "a14759c43bb7db9de22aa3b682f06a2fb2d8d158e9d7b2cc8132c8d621560647"
+        },
+        {
+          "sample_id": "sample_112_input",
+          "key": "112",
+          "original_input_filename": "11_g.jpg",
+          "original_label_filename": "11_g.tif",
+          "standardized_input_filename": "sample_112_input.jpg",
+          "standardized_label_filename": "sample_112_label.tif",
+          "input_sha256": "6a5cb8c6406f3cbf85864778ec4027e3abb945cb73d764043114d9006e35aa3a",
+          "label_sha256": "8d51b299be992a36cc7eecfa78abb76622d3a955da344fe1a4cdbafa4dbd31b2"
+        },
+        {
+          "sample_id": "sample_113_input",
+          "key": "113",
+          "original_input_filename": "11_h.jpg",
+          "original_label_filename": "11_h.tif",
+          "standardized_input_filename": "sample_113_input.jpg",
+          "standardized_label_filename": "sample_113_label.tif",
+          "input_sha256": "b4e2637893c569df47601152337f17c06bab048e12e35cf220ba0239a063b185",
+          "label_sha256": "f3635d8547939e1db249ce9281819fc8a5e5327b5af44a281867e344ddd49841"
+        },
+        {
+          "sample_id": "sample_121_input",
+          "key": "121",
+          "original_input_filename": "12_dr.JPG",
+          "original_label_filename": "12_dr.tif",
+          "standardized_input_filename": "sample_121_input.jpg",
+          "standardized_label_filename": "sample_121_label.tif",
+          "input_sha256": "5ae89768f817e2207dd73f276791126c5ff03fc00d2b6b90df5a2b15302714ef",
+          "label_sha256": "4b6da0bd1480a8b1df8ffc99ababbc0e3572ce51cc0d93c5485e018b4051de1d"
+        },
+        {
+          "sample_id": "sample_122_input",
+          "key": "122",
+          "original_input_filename": "12_g.jpg",
+          "original_label_filename": "12_g.tif",
+          "standardized_input_filename": "sample_122_input.jpg",
+          "standardized_label_filename": "sample_122_label.tif",
+          "input_sha256": "9256f1b49cd4ac1858b1e75be7b09bcd4ded4153878779e5ea9b53ac59a9ab4c",
+          "label_sha256": "afea295b5da940962632ce77419bd4370cff36dd8ea789a177446a0bb43a00fe"
+        },
+        {
+          "sample_id": "sample_123_input",
+          "key": "123",
+          "original_input_filename": "12_h.jpg",
+          "original_label_filename": "12_h.tif",
+          "standardized_input_filename": "sample_123_input.jpg",
+          "standardized_label_filename": "sample_123_label.tif",
+          "input_sha256": "64b630d6da67f1e97778c8e2a0a2700e8c0bdfd2a954f323cd6b38bd7b2719ad",
+          "label_sha256": "f1588092df3959fb24f4cf994d1bf8e03908ddaed082d12eca477cafafd04bf7"
+        },
+        {
+          "sample_id": "sample_131_input",
+          "key": "131",
+          "original_input_filename": "13_dr.JPG",
+          "original_label_filename": "13_dr.tif",
+          "standardized_input_filename": "sample_131_input.jpg",
+          "standardized_label_filename": "sample_131_label.tif",
+          "input_sha256": "0dcea93fd8e00912782d16a6e2882813d253eb9ff4a1715c5098323777ee10e7",
+          "label_sha256": "18deac2cef8000f8a8eb642aea8253437d1e2f5c8d7b7da1a43a872a0501a5a9"
+        },
+        {
+          "sample_id": "sample_132_input",
+          "key": "132",
+          "original_input_filename": "13_g.jpg",
+          "original_label_filename": "13_g.tif",
+          "standardized_input_filename": "sample_132_input.jpg",
+          "standardized_label_filename": "sample_132_label.tif",
+          "input_sha256": "29f4389eb9a5a576f1dc999aa0499192297cef1f808c378fe2446e07700826d8",
+          "label_sha256": "31422444b589139a1cf3915d1e7c0533e11aa5131a5c340399262721164a593b"
+        },
+        {
+          "sample_id": "sample_133_input",
+          "key": "133",
+          "original_input_filename": "13_h.jpg",
+          "original_label_filename": "13_h.tif",
+          "standardized_input_filename": "sample_133_input.jpg",
+          "standardized_label_filename": "sample_133_label.tif",
+          "input_sha256": "68347019b987e94e437a0dccf69a685092c3d9c5509ecdce2f5d47a0a0cbab02",
+          "label_sha256": "e52b443a0d771b90aa3e2869a99f0a65e694576fef49c7678f5732910d9dfc85"
+        },
+        {
+          "sample_id": "sample_141_input",
+          "key": "141",
+          "original_input_filename": "14_dr.JPG",
+          "original_label_filename": "14_dr.tif",
+          "standardized_input_filename": "sample_141_input.jpg",
+          "standardized_label_filename": "sample_141_label.tif",
+          "input_sha256": "9853b3ad9725e6642c5a68719e5add11e635952d92738598c2b8e5b34e397a1c",
+          "label_sha256": "7f3ec9bd48c572b96c563edfe254f24a00466b44b75485706d84d93973ae16fe"
+        },
+        {
+          "sample_id": "sample_142_input",
+          "key": "142",
+          "original_input_filename": "14_g.jpg",
+          "original_label_filename": "14_g.tif",
+          "standardized_input_filename": "sample_142_input.jpg",
+          "standardized_label_filename": "sample_142_label.tif",
+          "input_sha256": "08be04c6b7dd3188cd722c666e691048ea69b37649165ce0da37e3e43ad97489",
+          "label_sha256": "8f089a1d34a6a2aeb79204c0ec932c3b8ad525b705d17d21d4dae674dae685b9"
+        },
+        {
+          "sample_id": "sample_143_input",
+          "key": "143",
+          "original_input_filename": "14_h.jpg",
+          "original_label_filename": "14_h.tif",
+          "standardized_input_filename": "sample_143_input.jpg",
+          "standardized_label_filename": "sample_143_label.tif",
+          "input_sha256": "ec40fc584959b303114af7964e1e4a3f69ddb4117657ed797c8f6fbc9a081c86",
+          "label_sha256": "6d2a9e060ab78f465303832bb1d6d0e86d04c037c83e6b04ef1fb494b3535c9f"
+        },
+        {
+          "sample_id": "sample_151_input",
+          "key": "151",
+          "original_input_filename": "15_dr.JPG",
+          "original_label_filename": "15_dr.tif",
+          "standardized_input_filename": "sample_151_input.jpg",
+          "standardized_label_filename": "sample_151_label.tif",
+          "input_sha256": "edee3f10dbd82b659c5731053af0e321a42a1142f89d2e2442768e9b65fac5a3",
+          "label_sha256": "8e362a25766e3e8b673bd3749124e01b71a4fe7dc26b58ff82856efbba88d6bf"
+        },
+        {
+          "sample_id": "sample_152_input",
+          "key": "152",
+          "original_input_filename": "15_g.jpg",
+          "original_label_filename": "15_g.tif",
+          "standardized_input_filename": "sample_152_input.jpg",
+          "standardized_label_filename": "sample_152_label.tif",
+          "input_sha256": "fa36e4eabaa5caadbc0d4be9a3e2ca386a5268f2585de9af1c2f88170eee4c42",
+          "label_sha256": "024db3ec5b43a8efda606b9e6eb98712230cc30fddf550c6222b2239039bad19"
+        },
+        {
+          "sample_id": "sample_153_input",
+          "key": "153",
+          "original_input_filename": "15_h.jpg",
+          "original_label_filename": "15_h.tif",
+          "standardized_input_filename": "sample_153_input.jpg",
+          "standardized_label_filename": "sample_153_label.tif",
+          "input_sha256": "a524d9eaaacb6cd6ca63858f58e5f6f992226501b8f393db0a12b05ad52664d6",
+          "label_sha256": "50c3fa47cf59ff2f55f4ccf10c440b6fad6c045faa53b3afa417526afda2b925"
+        }
+      ],
+      "provenance_source": "Verified directly against hrf_fixed_mapping.csv and standardized HRF dataset files (Subjects 01-08 train [24 images] vs Subjects 09-15 eval [21 images]; 0 subject overlap)."
+    }
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "dataset": "STARE",
+  "variant": "M2_plus_fsf_grm_no_mhca",
+  "architecture": "AMSD-Net (Proposed M2)",
+  "seed": 2026,
+  "epochs": 100,
+  "crop_size": 384,
+  "full_size": [
+    704,
+    704
+  ],
+  "run_id": "20261031T102745Z_4df8ce12",
+  "total_params": 10619382,
+  "planned_updates": 800,
+  "device": "cuda",
+  "completed_updates": 800,
+  "best_epoch": 36,
+  "optimal_tau_star": 0.42000000000000004,
+  "test_f1_tau_star": 0.8373300209256567,
+  "test_f1_05": 0.8371660955571857,
+  "test_iou_tau": 0.721414191070823,
+  "test_acc_tau": 0.9731444510445175,
+  "train_time_min": 34.52082225416666
+}

@@ -1,0 +1,24 @@
+{
+  "dataset": "STARE",
+  "variant": "fsgnet_official",
+  "architecture": "FSG-Net (Official Baseline)",
+  "seed": 1234,
+  "epochs": 100,
+  "crop_size": 384,
+  "full_size": [
+    704,
+    704
+  ],
+  "run_id": "20261031T154209Z_c17ef43a",
+  "total_params": 16852527,
+  "planned_updates": 800,
+  "device": "cuda",
+  "completed_updates": 800,
+  "best_epoch": 51,
+  "optimal_tau_star": 0.44000000000000006,
+  "test_f1_tau_star": 0.8296825270835988,
+  "test_f1_05": 0.8293895577765173,
+  "test_iou_tau": 0.7126468859989968,
+  "test_acc_tau": 0.9726144103440569,
+  "train_time_min": 67.46764772011666
+}

@@ -1,0 +1,57 @@
+{
+  "dataset": "CHASE_DB1",
+  "total_images": 28,
+  "total_subjects": 14,
+  "sample_id_encoding": "sample_{subject_id:02d}{eye_index_1_or_2}_input (e.g. sample_081_input = Subject 08, Left Eye; sample_082_input = Subject 08, Right Eye)",
+  "train_subjects": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "train_sample_ids": [
+    "sample_011_input",
+    "sample_012_input",
+    "sample_021_input",
+    "sample_022_input",
+    "sample_031_input",
+    "sample_032_input",
+    "sample_041_input",
+    "sample_042_input",
+    "sample_051_input",
+    "sample_052_input",
+    "sample_061_input",
+    "sample_062_input",
+    "sample_071_input",
+    "sample_072_input"
+  ],
+  "val_subjects": [
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14
+  ],
+  "val_sample_ids_from_per_sample_csv": [
+    "sample_081_input",
+    "sample_082_input",
+    "sample_091_input",
+    "sample_092_input",
+    "sample_101_input",
+    "sample_102_input",
+    "sample_111_input",
+    "sample_112_input",
+    "sample_121_input",
+    "sample_122_input",
+    "sample_131_input",
+    "sample_132_input",
+    "sample_141_input",
+    "sample_142_input"
+  ],
+  "subject_overlap_count": 0
+}

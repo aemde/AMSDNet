@@ -1,0 +1,24 @@
+{
+  "dataset": "CHASE_DB1",
+  "variant": "fsgnet_official",
+  "architecture": "FSG-Net (Official Baseline)",
+  "seed": 1234,
+  "epochs": 100,
+  "crop_size": 384,
+  "full_size": [
+    960,
+    960
+  ],
+  "run_id": "20261101T014711Z_d627ff28",
+  "total_params": 16852527,
+  "planned_updates": 700,
+  "device": "cuda",
+  "completed_updates": 700,
+  "best_epoch": 64,
+  "optimal_tau_star": 0.6200000000000001,
+  "test_f1_tau_star": 0.7973548783792218,
+  "test_f1_05": 0.7961513084573429,
+  "test_iou_tau": 0.6632573085784825,
+  "test_acc_tau": 0.9628334841796505,
+  "train_time_min": 73.12749538434994
+}

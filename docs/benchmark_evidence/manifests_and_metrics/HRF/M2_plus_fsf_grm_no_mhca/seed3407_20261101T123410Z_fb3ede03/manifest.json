@@ -1,0 +1,24 @@
+{
+  "dataset": "HRF",
+  "variant": "M2_plus_fsf_grm_no_mhca",
+  "architecture": "AMSD-Net (Proposed M2)",
+  "seed": 3407,
+  "epochs": 100,
+  "crop_size": 384,
+  "full_size": [
+    1344,
+    1344
+  ],
+  "run_id": "20261101T123410Z_fb3ede03",
+  "total_params": 10619382,
+  "planned_updates": 900,
+  "device": "cuda",
+  "completed_updates": 900,
+  "best_epoch": 66,
+  "optimal_tau_star": 0.30000000000000004,
+  "test_f1_tau_star": 0.8001259212385561,
+  "test_f1_05": 0.7969822009863942,
+  "test_iou_tau": 0.6696485444952722,
+  "test_acc_tau": 0.9636007602707947,
+  "train_time_min": 77.92102528976666
+}

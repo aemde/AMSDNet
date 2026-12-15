@@ -1,0 +1,57 @@
+# Controlled Ablation Matrix for IJIES Resubmission
+# All variants trained with identical effective batch (16), Compound BCE+Dice (0.5/0.5), and 800 updates.
+
+variants:
+  M0_backbone_only:
+    description: "ConvNeXt-Lite Encoder + Standard 2-scale skip decoder (no FSF, no GRM, no MHCA)"
+    convnext_lite: true
+    use_fsf: false
+    use_grm: false
+    use_mhca: false
+    deep_supervision: true
+
+  M1_plus_fsf:
+    description: "ConvNeXt-Lite Encoder + Full-Scale Fusion Lite (FSF-Lite) + Plain Decoder"
+    convnext_lite: true
+    use_fsf: true
+    use_grm: false
+    use_mhca: false
+    deep_supervision: true
+
+  M2_plus_fsf_grm_no_mhca:
+    description: "ConvNeXt-Lite Encoder + FSF-Lite + GRM-Lite without MHCA (Standard A0 Candidate)"
+    convnext_lite: true
+    use_fsf: true
+    use_grm: true
+    use_mhca: false
+    deep_supervision: true
+
+  M3_full_e27_vnext:
+    description: "Full Candidate B: ConvNeXt-Lite Encoder + FSF-Lite + GRM-Lite with internal MHCA"
+    convnext_lite: true
+    use_fsf: true
+    use_grm: true
+    use_mhca: true
+    deep_supervision: true
+
+  M4_no_convnext_lite:
+    description: "Standard 3x3 ConvBNAct Encoder + FSF-Lite + GRM-Lite with internal MHCA"
+    convnext_lite: false
+    use_fsf: true
+    use_grm: true
+    use_mhca: true
+    deep_supervision: true
+
+  M5_no_deep_supervision:
+    description: "Full Candidate B without deep supervision auxiliary heads"
+    convnext_lite: true
+    use_fsf: true
+    use_grm: true
+    use_mhca: true
+    deep_supervision: false
+
+  fsgnet_official:
+    description: "Official FSG-Net architecture with Fast Guided Filter (Box Filter) and Self-Attention"
+    name: "FSGNet"
+    base_c: 64
+    deep_supervision: true

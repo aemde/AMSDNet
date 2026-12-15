@@ -1,0 +1,136 @@
+{
+  "m2_lite_total_params": 10619382,
+  "m2_encoder_params": 2710896,
+  "m2_decoder_params": 7908486,
+  "m3_mhca_total_params": 12171702,
+  "m3_mhca_delta_params": 1552320,
+  "encoder_submodules": {
+    "enc1": {
+      "formula": "ConvBNAct(3, 48, k=7) + 1x ConvNeXtLiteBlock(48, k=7)",
+      "shape_608": "[B, 48, 608, 608]",
+      "params": 28272
+    },
+    "enc1_skip": {
+      "formula": "ConvBNAct(3, 48, k=7)",
+      "shape_608": "[B, 48, 608, 608]",
+      "params": 7152
+    },
+    "inj1": {
+      "formula": "ConvBNAct(3, 48, k=3) [concatenated with enc1+enc1_skip -> d1 (96 ch)]",
+      "shape_608": "[B, 48, 608, 608]",
+      "params": 1392
+    },
+    "down2": {
+      "formula": "Conv2d(96, 96, k=2, s=2, bias=False) + 1x ConvNeXtLiteBlock(96, k=7)",
+      "shape_608": "[B, 96, 304, 304]",
+      "params": 115968
+    },
+    "inj2": {
+      "formula": "ConvBNAct(3, 96, k=3) [bilinear x2 at H/2xW/2 -> concatenated to d2 (192 ch)]",
+      "shape_608": "[B, 96, 304, 304]",
+      "params": 2784
+    },
+    "down3": {
+      "formula": "Conv2d(192, 192, k=2, s=2, bias=False) + 2x ConvNeXtLiteBlock(192, k=7)",
+      "shape_608": "[B, 192, 152, 152]",
+      "params": 758784
+    },
+    "inj3": {
+      "formula": "ConvBNAct(3, 192, k=3) [bilinear x4 at H/4xW/4 -> concatenated to d3 (384 ch)]",
+      "shape_608": "[B, 192, 152, 152]",
+      "params": 5568
+    },
+    "down4": {
+      "formula": "Conv2d(384, 384, k=2, s=2, bias=False) + 1x ConvNeXtLiteBlock(384, k=7) [Stage 4 Bottleneck b4, no injection]",
+      "shape_608": "[B, 384, 76, 76]",
+      "params": 1790976
+    }
+  },
+  "decoder_submodules_m2": {
+    "fsf3": {
+      "formula": "FullScaleFusionLite(384, 384, 192, out_ch=384): 3x 1x1 ConvBNAct + 1x standard 3x3 ConvBNAct(1152->384)",
+      "inputs": "fsf3(d3, b4, d2)",
+      "shape_608": "[B, 384, 152, 152]",
+      "params": 4353024
+    },
+    "fsf2": {
+      "formula": "FullScaleFusionLite(192, 192, 96, out_ch=192): 3x 1x1 ConvBNAct + 1x standard 3x3 ConvBNAct(576->192)",
+      "inputs": "fsf2(d2, u3, d1)",
+      "shape_608": "[B, 192, 304, 304]",
+      "params": 1089024
+    },
+    "fsf1": {
+      "formula": "FullScaleFusionLite(96, 96, 48, out_ch=96): 3x 1x1 ConvBNAct + 1x standard 3x3 ConvBNAct(288->96)",
+      "inputs": "fsf1(d1, u2, low1(x))",
+      "shape_608": "[B, 96, 608, 608]",
+      "params": 272640
+    },
+    "low1": {
+      "formula": "ConvBNAct(3, 48, k=3)",
+      "shape_608": "[B, 48, 608, 608]",
+      "params": 1392
+    },
+    "grm3": {
+      "formula": "ResidualGuidedRefinementLite(dim=384, guide_ch=384, alpha=0.05, use_mhca=False)",
+      "shape_608": "[B, 384, 152, 152]",
+      "params": 597505
+    },
+    "grm2": {
+      "formula": "ResidualGuidedRefinementLite(dim=192, guide_ch=192, alpha=0.05, use_mhca=False)",
+      "shape_608": "[B, 192, 304, 304]",
+      "params": 151297
+    },
+    "grm1": {
+      "formula": "ResidualGuidedRefinementLite(dim=96, guide_ch=96, alpha=0.05, use_mhca=False)",
+      "shape_608": "[B, 96, 608, 608]",
+      "params": 38785
+    },
+    "up3": {
+      "formula": "ResidualConv(384, 192)",
+      "shape_608": "[B, 192, 304, 304]",
+      "params": 1069824
+    },
+    "up2": {
+      "formula": "ResidualConv(192, 96)",
+      "shape_608": "[B, 96, 608, 608]",
+      "params": 267648
+    },
+    "up1": {
+      "formula": "ResidualConv(96, 48)",
+      "shape_608": "[B, 48, 608, 608]",
+      "params": 67008
+    },
+    "head1": {
+      "formula": "Conv2d(48, 1, k=1, bias=True)",
+      "shape_608": "[B, 1, 608, 608]",
+      "params": 49
+    },
+    "head2": {
+      "formula": "Conv2d(96, 1, k=1, bias=True)",
+      "shape_608": "[B, 1, 608, 608]",
+      "params": 97
+    },
+    "head3": {
+      "formula": "Conv2d(192, 1, k=1, bias=True)",
+      "shape_608": "[B, 1, 304, 304]",
+      "params": 193
+    }
+  },
+  "m3_mhca_branches": {
+    "grm3.ca": {
+      "class": "EfficientCrossAttention2D(dim=384, num_heads=4, ds=2)",
+      "pooled_Q_KV_tokens_608": "76x76 = 5,776",
+      "params": 1181952
+    },
+    "grm2.ca": {
+      "class": "EfficientCrossAttention2D(dim=192, num_heads=4, ds=2)",
+      "pooled_Q_KV_tokens_608": "152x152 = 23,104",
+      "params": 296064
+    },
+    "grm1.ca": {
+      "class": "EfficientCrossAttention2D(dim=96, num_heads=4, ds=2)",
+      "pooled_Q_KV_tokens_608": "304x304 = 92,416 (both Q and K/V pooled by ds=2)",
+      "params": 74304
+    }
+  }
+}

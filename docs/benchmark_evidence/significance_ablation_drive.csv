@@ -1,0 +1,9 @@
+Dataset,Protocol,N_Seeds,Metric,Mean AMSD-Net (Proposed M2),Mean AMSD-Net + MHCA (M3),Diff (A - B),Win Rate (A>B),95% Bootstrap CI,Wilcoxon p (2-sided),Paired t-test p,Cohen's d
+DRIVE,3way_train16_innerval4_sealedtest20,10,F1@tau*,0.8212 ± 0.0014,0.8173 ± 0.0060,+0.0039,7/10,"[+0.0004, +0.0082]",0.0840 (ns),0.0979 (ns),0.58
+DRIVE,3way_train16_innerval4_sealedtest20,10,F1@0.50,0.8217 ± 0.0018,0.8190 ± 0.0051,+0.0028,6/10,"[-0.0004, +0.0065]",0.3223 (ns),0.1705 (ns),0.47
+DRIVE,3way_train16_innerval4_sealedtest20,10,clDice,0.8190 ± 0.0034,0.8157 ± 0.0075,+0.0033,6/10,"[-0.0021, +0.0088]",0.2324 (ns),0.2847 (ns),0.36
+DRIVE,3way_train16_innerval4_sealedtest20,10,IoU@tau*,0.6970 ± 0.0020,0.6918 ± 0.0084,+0.0053,7/10,"[+0.0004, +0.0113]",0.0840 (ns),0.1072 (ns),0.57
+DRIVE,3way_train16_innerval4_sealedtest20,10,Sensitivity,0.8042 ± 0.0084,0.7965 ± 0.0183,+0.0077,5/10,"[-0.0067, +0.0225]",0.4922 (ns),0.3486 (ns),0.31
+DRIVE,3way_train16_innerval4_sealedtest20,10,Specificity,0.9781 ± 0.0015,0.9786 ± 0.0022,-0.0004,5/10,"[-0.0024, +0.0016]",0.9219 (ns),0.6930 (ns),-0.13
+DRIVE,3way_train16_innerval4_sealedtest20,10,Accuracy,0.9557 ± 0.0003,0.9551 ± 0.0009,+0.0006,7/10,"[+0.0001, +0.0012]",0.0488 (*),0.0702 (ns),0.65
+DRIVE,3way_train16_innerval4_sealedtest20,10,AUC-ROC,0.9781 ± 0.0005,0.9784 ± 0.0017,-0.0004,2/10,"[-0.0013, +0.0008]",0.3750 (ns),0.5300 (ns),-0.21
